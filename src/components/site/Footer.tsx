@@ -48,9 +48,9 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="eyebrow font-sans text-sand/60">Especialidades</h3>
+            <h3 className="eyebrow font-sans text-sand/60">Serviços</h3>
             <ul className="mt-5 space-y-3">
-              {SERVICES.map((s) => (
+              {SERVICES.slice(0, 6).map((s) => (
                 <li key={s.title}>
                   <a
                     href={whatsappLink(s.message)}
@@ -62,6 +62,11 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="#servicos" className="text-sand underline-offset-4 hover:underline">
+                  + {SERVICES.length - 6} outros serviços
+                </a>
+              </li>
             </ul>
           </div>
 

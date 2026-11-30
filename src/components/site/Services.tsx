@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { SERVICES, type Service } from "@/config/services";
+import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -15,23 +16,48 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
       className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-border bg-card shadow-soft transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-2 hover:border-pine/30 hover:shadow-elegant"
     >
-      {/* Foto */}
+      {/* Imagem */}
       <div className="relative">
-        <div className="relative aspect-[4/5] overflow-hidden bg-forest">
-          <img
-            src={service.image.src}
-            alt={service.image.alt}
-            width={1000}
-            height={1333}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/0 to-forest/10" />
+        <div
+          className={cn(
+            "relative aspect-square overflow-hidden bg-forest",
+            !service.image && "bg-forest-gradient grain",
+          )}
+        >
+          {service.image ? (
+            <>
+              <img
+                src={service.image.src}
+                alt={service.image.alt}
+                width={1000}
+                height={1333}
+                loading="lazy"
+                style={{ objectPosition: service.image.position }}
+                className="size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/0 to-forest/10" />
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-0 grid-lines" aria-hidden />
+              <div
+                className="absolute -right-10 -top-10 size-48 rounded-full bg-sand/10 blur-3xl transition-transform duration-700 group-hover:scale-150"
+                aria-hidden
+              />
+              <div className="absolute inset-0 grid place-items-center" aria-hidden>
+                <Icon
+                  className="size-24 text-beige/25 transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:-rotate-6 group-hover:text-beige/40"
+                  strokeWidth={0.9}
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/60 via-transparent to-transparent" />
+            </>
+          )}
 
-          <span className="eyebrow absolute left-5 top-5 rounded-full border border-beige/25 bg-forest/50 px-3.5 py-1.5 !text-[0.62rem] text-beige backdrop-blur-md">
+          <span className="eyebrow absolute left-5 top-5 max-w-[70%] rounded-full border border-beige/25 bg-forest/50 px-3.5 py-1.5 !text-[0.62rem] text-beige backdrop-blur-md">
             {service.highlight}
           </span>
           <span className="absolute right-5 top-4 font-display text-4xl font-light text-beige/80">
@@ -46,7 +72,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       {/* Conteúdo */}
       <div className="flex flex-1 flex-col px-6 pb-6 pt-12 sm:px-7 sm:pb-7">
         <span className="eyebrow text-pine/70">{service.eyebrow}</span>
-        <h3 className="mt-2 text-[1.7rem] font-medium leading-tight text-forest">
+        <h3 className="mt-2 text-[1.6rem] font-medium leading-tight text-forest">
           {service.title}
         </h3>
         <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted-foreground">
@@ -74,28 +100,31 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 }
 
 export function Services() {
+  const last = SERVICES.length - 1;
+
   return (
     <section id="servicos" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Especialidades"
+          eyebrow="Serviços"
           title={
             <>
-              Três especialidades. <em className="font-light text-pine">Execução impecável.</em>
+              Serviços completos, <em className="font-light text-pine">execução impecável.</em>
             </>
           }
-          description="Concentramos nossa experiência no que fazemos de melhor — e tratamos cada atendimento com o mesmo rigor, de dia ou de madrugada."
+          description="Residencial, automotivo e digital: soluções executadas com precisão, discrição e atenção a cada detalhe, de dia ou de madrugada."
         />
 
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {SERVICES.map((service, i) => (
             <div
               key={service.title}
-              className={
-                i === 2
-                  ? "md:col-span-2 md:mx-auto md:w-[calc(50%-1rem)] lg:col-span-1 lg:w-auto"
-                  : "h-full"
-              }
+              className={cn(
+                "h-full",
+                // Último card sozinho na linha: centralizado.
+                i === last &&
+                  "md:col-span-2 md:mx-auto md:w-[calc(50%-1rem)] lg:col-span-1 lg:col-start-2 lg:w-auto",
+              )}
             >
               <ServiceCard service={service} index={i} />
             </div>

@@ -16,9 +16,9 @@ describe("WhatsApp links", () => {
     );
   });
 
-  it("list exactly the 3 main services, each with its own pre-filled message", () => {
-    expect(SERVICES).toHaveLength(3);
+  it("list exactly the 13 services, each with its own pre-filled message", () => {
+    expect(SERVICES).toHaveLength(13);
     const messages = new Set(SERVICES.map((s) => s.message));
-    expect(messages.size).toBe(3);
+    expect(messages.size).toBe(13);
   });
 });

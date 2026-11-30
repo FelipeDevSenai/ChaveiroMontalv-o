@@ -15,7 +15,7 @@ import { Services } from "@/components/site/Services";
 
 const TITLE = "Montalvão Prime — Chaveiro 24 Horas em São Paulo";
 const DESCRIPTION =
-  "Chaveiro residencial e automotivo em São Paulo, 24 horas por dia: abertura de veículos sem danos, chaves codificadas e abertura residencial. Orçamento pelo WhatsApp.";
+  "Chaveiro residencial, automotivo e de fechaduras digitais em São Paulo, 24 horas por dia: abertura sem danos, chaves codificadas e instalação de fechaduras. Orçamento pelo WhatsApp.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

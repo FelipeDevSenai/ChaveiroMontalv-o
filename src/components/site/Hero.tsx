@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Car, DoorClosed, KeyRound, MapPin } from "lucide-react";
+import { ArrowDown, Car, DoorClosed, Fingerprint, KeyRound, MapPin } from "lucide-react";
 import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -134,7 +134,7 @@ export function Hero() {
               Solicitar orçamento
             </WhatsAppLink>
             <Button asChild variant="ghostLight" size="xl" className="w-full sm:w-auto">
-              <a href="#servicos">Conhecer especialidades</a>
+              <a href="#servicos">Conhecer serviços</a>
             </Button>
           </motion.div>
 
@@ -146,8 +146,9 @@ export function Hero() {
           >
             {[
               { icon: Car, label: "Automotivo" },
-              { icon: KeyRound, label: "Chaves codificadas" },
               { icon: DoorClosed, label: "Residencial" },
+              { icon: Fingerprint, label: "Fechaduras digitais" },
+              { icon: KeyRound, label: "Chaves codificadas" },
             ].map(({ icon: Icon, label }) => (
               <motion.li
                 key={label}
