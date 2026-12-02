@@ -38,7 +38,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
                 style={{ objectPosition: service.image.position }}
                 className="size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/0 to-forest/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/0 to-forest/45" />
             </>
           ) : (
             <>

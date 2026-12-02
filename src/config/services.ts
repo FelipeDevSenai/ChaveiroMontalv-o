@@ -141,6 +141,11 @@ export const SERVICES: Service[] = [
       "Substituição completa de fechaduras de portas e portões, com opções para todos os níveis de segurança.",
     highlight: "Segurança sob medida",
     icon: KeySquare,
+    image: {
+      src: "/images/servico-fechadura.jpg",
+      alt: "Maçaneta e cilindro de fechadura em uma porta branca, com a chave e uma peça de chave quebrada na mão do chaveiro",
+      position: "50% 40%",
+    },
     message: serviceMessage("Troca de Fechadura"),
   },
   {
